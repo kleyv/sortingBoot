@@ -1,0 +1,14 @@
+{
+    "name": "Sorting Boot",
+    "description": "Sorts elements on Boot.dev based on various criteria.",
+    "version": "1.0",
+    "manifest_version": 3,
+    "content_scripts": [
+        {
+            "js": ["scripts/sort.js"],
+            "matches": [
+                "https://www.boot.dev/*"
+            ]
+        }
+    ]
+}
