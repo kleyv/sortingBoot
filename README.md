@@ -3,7 +3,7 @@
 Chrome Extensions to sort elements on the boot.dev UI.
 
 ```sh
-git clone <this-repo>
+git clone https://github.com/kleyv/sortingBoot.git
 ```
 [Hello World extension](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)
 > To load an unpacked extension in developer mode:  
