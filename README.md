@@ -19,6 +19,7 @@ git clone https://github.com/kleyv/sortingBoot.git
   <img src="./images/searchChallengesSorted.png" alt="Search Challenges Sorted" width="400"/>
 <div>
 
-## Improvements
-- [ ] sort achievements in profile
+## To be improved
+- [x] sort achievements in profile
 - [ ] think about handling errors as the website changes often
+- [ ] remove duplicated code and find how to import modules with content_scripts
