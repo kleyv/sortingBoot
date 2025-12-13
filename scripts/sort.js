@@ -93,6 +93,26 @@ function sortProjectsCompleted() {
 }
 
 
+// LESSONS
+function addCourseNameToDOM() {
+    observer.disconnect();
+
+    const courseName = document.title.split('|')[0].split(':')[0].trim();
+    let h2 = document.querySelector('h2#course-title');
+    if (!h2) {
+        h2 = document.createElement('h2');
+        h2.id = 'course-title';
+    }
+    h2.innerText = courseName;
+    const h1 = document.querySelector('h1');
+    h1.before(h2);
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
 // debounce function to wait for all mutations to finish
 function debounce(callbackFuction, delay = 200){
     let timeout;
@@ -112,7 +132,10 @@ const updateDebounce = debounce(()=>{
         sortAchievements();
         sortCompletedCourses();
         sortProjectsCompleted();
+    } else if (window.location.href.startsWith('https://www.boot.dev/lessons/')) {
+        addCourseNameToDOM();
     }
+    console.log('DOM updated');
 });
 
 // mutation observer
