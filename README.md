@@ -19,7 +19,13 @@ git clone https://github.com/kleyv/sortingBoot.git
   <img src="./images/searchChallengesSorted.png" alt="Search Challenges Sorted" width="400"/>
 <div>
 
+## Features
+- [x] sort Search Challenges in /training/search/* by difficulty (descending)
+- [x] sort Achievements in /u/* by date ascending
+- [x] sort Completed Courses in /u/* by date ascending
+- [x] sort Projects Completed in /u/* by date ascending
+
 ## To be improved
-- [x] sort achievements in profile
+- [ ] add current course name near lesson title in /lessons/*
 - [ ] think about handling errors as the website changes often
 - [ ] remove duplicated code and find how to import modules with content_scripts
