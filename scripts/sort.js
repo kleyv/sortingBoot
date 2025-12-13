@@ -15,12 +15,12 @@ function sortSearchChallenges(){
     
         // append difficulty the the dom as <b>
         searchResults.forEach(el => {
-            let b = el.querySelector('#challenge-difficulty-level-number');
+            let b = el.querySelector('.challenge-difficulty-level-number');
             challengeDifficultyLevel = parseInt(el.querySelectorAll('img')[1].alt.split(' ')[1]);
 
             if (!b){
                 b = document.createElement('b');
-                b.id = 'challenge-difficulty-level-number';
+                b.className = 'challenge-difficulty-level-number';
                 b.innerText = challengeDifficultyLevel;
             }
             el.firstElementChild.children[1].children[1].firstElementChild.firstElementChild.after(b);
