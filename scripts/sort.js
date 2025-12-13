@@ -56,6 +56,23 @@ function sortAchievements() {
     });
 }
 
+// Projects Completed
+function sortProjectsCompleted() {
+    observer.disconnect();
+
+    sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('projects completed'));
+    projectsSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
+        const dateA = new Date(a.querySelector('p').textContent);
+        const dateB = new Date(b.querySelector('p').textContent);
+        return dateA - dateB;
+    });
+    projectsSorted.forEach(project => sectionHeading.nextElementSibling.appendChild(project));
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
 
 // debounce function to wait for all mutations to finish
 function debounce(callbackFuction, delay = 200){
@@ -74,6 +91,7 @@ const updateDebounce = debounce(()=>{
     } else if (window.location.href.startsWith('https://www.boot.dev/u/')) {
         console.log('Mutations finished');
         sortAchievements();
+        sortProjectsCompleted();
     }
 });
 
