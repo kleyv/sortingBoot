@@ -1,3 +1,4 @@
+// SEARCH CHALLENGES
 function sortSearchChallenges(){
     // Temporarily disconnect observer to prevent feedback loop
     observer.disconnect();
@@ -30,13 +31,31 @@ function sortSearchChallenges(){
         searchResults.forEach(el => resultsDiv.appendChild(el));
     }
 
-
     // Reconnect observer after DOM changes are complete
     observer.observe(document.body, {
         childList: true,
         subtree: true
     });
 }
+
+// PROFILE
+// Achivements
+function sortAchievements() {
+    observer.disconnect();
+
+    sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('achievements'));
+    achievementsSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
+        const dateA = new Date(a.querySelectorAll('p')[2].textContent);
+        const dateB = new Date(b.querySelectorAll('p')[2].textContent);
+        return dateA - dateB;
+    });
+    achievementsSorted.forEach(achievement => sectionHeading.nextElementSibling.appendChild(achievement));
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
 
 // debounce function to wait for all mutations to finish
 function debounce(callbackFuction, delay = 200){
@@ -52,6 +71,9 @@ const updateDebounce = debounce(()=>{
     if (window.location.href.startsWith('https://www.boot.dev/training/search')) {
         console.log('Mutations finished');
         sortSearchChallenges();
+    } else if (window.location.href.startsWith('https://www.boot.dev/u/')) {
+        console.log('Mutations finished');
+        sortAchievements();
     }
 });
 
