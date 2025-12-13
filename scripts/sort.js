@@ -56,6 +56,25 @@ function sortAchievements() {
     });
 }
 
+// Completed Courses
+function sortCompletedCourses() {
+    observer.disconnect();
+
+    sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('courses completed'));
+    
+    coursesSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
+        const dateA = new Date(a.querySelector('p').textContent);
+        const dateB = new Date(b.querySelector('p').textContent);
+        return dateA - dateB;
+    });
+    coursesSorted.forEach(course => sectionHeading.nextElementSibling.appendChild(course));
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
 // Projects Completed
 function sortProjectsCompleted() {
     observer.disconnect();
@@ -91,6 +110,7 @@ const updateDebounce = debounce(()=>{
     } else if (window.location.href.startsWith('https://www.boot.dev/u/')) {
         console.log('Mutations finished');
         sortAchievements();
+        sortCompletedCourses();
         sortProjectsCompleted();
     }
 });
