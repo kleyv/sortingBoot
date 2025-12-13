@@ -13,3 +13,7 @@ git clone https://github.com/kleyv/sortingBoot.git
 > 2. Enable Developer Mode by clicking the toggle switch next to Developer mode.
 > 3. Click the Load unpacked button and select the extension directory.
 
+
+## Improvements
+- [ ] sort achievements in profile
+- [ ] think about handling errors as the website changes often
