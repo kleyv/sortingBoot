@@ -24,8 +24,9 @@ git clone https://github.com/kleyv/sortingBoot.git
 - [x] sort Achievements in /u/* by date ascending
 - [x] sort Completed Courses in /u/* by date ascending
 - [x] sort Projects Completed in /u/* by date ascending
+- [x] add current course name near lesson title in /lessons/*
 
 ## To be improved
-- [ ] add current course name near lesson title in /lessons/*
+- [ ] figure out the marriage of Debouncing and MutationObserver to call the functions to update the DOM once after all the mutations have occured
 - [ ] think about handling errors as the website changes often
 - [ ] remove duplicated code and find how to import modules with content_scripts
