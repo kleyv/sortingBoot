@@ -14,10 +14,10 @@ git clone https://github.com/kleyv/sortingBoot.git
 > 3. Click the Load unpacked button and select the extension directory.
 
 
-Before  
-<img src="./images/searchChallengesDefault.png" alt="Search Challenges Default" width="300"/>  
-After  
-<img src="./images/searchChallengesSorted.png" alt="Search Challenges Sorted" width="300"/>
+<div style="display: flex;flex-wrap: wrap;">
+  <img src="./images/searchChallengesDefault.png" alt="Search Challenges Default" width="400"/>
+  <img src="./images/searchChallengesSorted.png" alt="Search Challenges Sorted" width="400"/>
+<div>
 
 ## Improvements
 - [ ] sort achievements in profile
