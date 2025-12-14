@@ -1,8 +1,5 @@
 // SEARCH CHALLENGES
 function sortSearchChallenges(){
-    // Temporarily disconnect observer to prevent feedback loop
-    observer.disconnect();
-    
     searchResults = Array.from(document.querySelector('h1').nextElementSibling.nextElementSibling.querySelectorAll('a'));
     if (searchResults.length === 0) {
         console.log('No search challenges found');
@@ -30,19 +27,11 @@ function sortSearchChallenges(){
         
         searchResults.forEach(el => resultsDiv.appendChild(el));
     }
-
-    // Reconnect observer after DOM changes are complete
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true
-    });
 }
 
 // PROFILE
 // Achivements
 function sortAchievements() {
-    observer.disconnect();
-
     sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('achievements'));
     achievementsSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
         const dateA = new Date(a.querySelectorAll('p')[2].textContent);
@@ -50,16 +39,10 @@ function sortAchievements() {
         return dateA - dateB;
     });
     achievementsSorted.forEach(achievement => sectionHeading.nextElementSibling.appendChild(achievement));
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true
-    });
 }
 
 // Completed Courses
 function sortCompletedCourses() {
-    observer.disconnect();
-
     sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('courses completed'));
     
     coursesSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
@@ -68,17 +51,10 @@ function sortCompletedCourses() {
         return dateA - dateB;
     });
     coursesSorted.forEach(course => sectionHeading.nextElementSibling.appendChild(course));
-
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true
-    });
 }
 
 // Projects Completed
 function sortProjectsCompleted() {
-    observer.disconnect();
-
     sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('projects completed'));
     projectsSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
         const dateA = new Date(a.querySelector('p').textContent);
@@ -86,38 +62,27 @@ function sortProjectsCompleted() {
         return dateA - dateB;
     });
     projectsSorted.forEach(project => sectionHeading.nextElementSibling.appendChild(project));
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true
-    });
 }
 
 
 // LESSONS
 function addCourseNameToDOM() {
-    observer.disconnect();
-
     const courseName = document.title.split('|')[0].split(':')[0].trim();
     let h2 = document.querySelector('h2#course-title');
     if (!h2) {
         h2 = document.createElement('h2');
         h2.id = 'course-title';
+        h2.innerText = courseName;
+        const h1 = document.querySelector('h1');
+        h1.before(h2);
     }
-    h2.innerText = courseName;
-    const h1 = document.querySelector('h1');
-    h1.before(h2);
-
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true
-    });
 }
 
 
 // LEADERBOARD
 function toggleZenMode() {
     observer.disconnect();
-        
+
     let zenButtonSection = document.getElementById('toggleZenModeButtonSection');
     if (!zenButtonSection) {
         // add zen mode button
@@ -179,6 +144,7 @@ function debounce(callbackFuction, delay = 200){
     }
 }
 const updateDebounce = debounce(()=>{
+    observer.disconnect();
     if (window.location.href.startsWith('https://www.boot.dev/training/search')) {
         console.log('Mutations finished');
         sortSearchChallenges();
@@ -193,6 +159,11 @@ const updateDebounce = debounce(()=>{
         toggleZenMode();
     }
     console.log('DOM updated');
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
 });
 
 // mutation observer
