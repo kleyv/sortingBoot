@@ -1,3 +1,21 @@
+// /TRAINING
+
+function addDifficultyLevelToChallenges() {
+    const difficultyBadges = Array.from(document.querySelectorAll('img')).filter(img => img.src.startsWith('https://www.boot.dev/_nuxt/difficulty_')).forEach(img => {
+        // check if img nextSibling is a <b> with class 'challenge-difficulty-level-number'
+        const b = img.nextElementSibling;
+        if (!b || b.tagName != 'B' || !b.classList.contains('challenge-difficulty-level-number')) {
+            const challengeDifficultyLevel = parseInt(img.alt.split(' ')[1]);
+            const b = document.createElement('b');
+            b.className = 'challenge-difficulty-level-number';
+            b.innerText = challengeDifficultyLevel;
+            img.parentElement.classList.add('flex', 'gap-2');
+            img.after(b);
+        }
+    });
+
+}
+
 // SEARCH CHALLENGES
 function sortSearchChallenges(){
     searchResults = Array.from(document.querySelector('h1').nextElementSibling.nextElementSibling.querySelectorAll('a'));
@@ -9,20 +27,6 @@ function sortSearchChallenges(){
             challengeADifficultyLevel = parseInt(a.querySelectorAll('img')[1].alt.split(' ')[1]);
             challengeBDifficultyLevel = parseInt(b.querySelectorAll('img')[1].alt.split(' ')[1]);
             return challengeBDifficultyLevel - challengeADifficultyLevel;
-        });
-    
-        // append difficulty the the dom as <b>
-        searchResults.forEach(el => {
-            let b = el.querySelector('.challenge-difficulty-level-number');
-            challengeDifficultyLevel = parseInt(el.querySelectorAll('img')[1].alt.split(' ')[1]);
-
-            if (!b){
-                b = document.createElement('b');
-                b.className = 'challenge-difficulty-level-number';
-                b.innerText = challengeDifficultyLevel;
-            }
-            el.firstElementChild.children[1].children[1].firstElementChild.firstElementChild.after(b);
-            
         });
         
         searchResults.forEach(el => resultsDiv.appendChild(el));
@@ -166,6 +170,10 @@ const updateDebounce = debounce(()=>{
     if (window.location.href.startsWith('https://www.boot.dev/training/search')) {
         console.log('Mutations finished');
         sortSearchChallenges();
+    }
+    if (window.location.href.startsWith('https://www.boot.dev/training')){
+        console.log('Mutations finished');
+        addDifficultyLevelToChallenges();
     } else if (window.location.href.startsWith('https://www.boot.dev/u/')) {
         console.log('Mutations finished');
         sortAchievements();
