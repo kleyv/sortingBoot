@@ -83,6 +83,41 @@ function addCourseNameToDOM() {
 }
 
 
+function addCopyCodeButton(){
+
+    const sourceFiles = Array.from(document.querySelectorAll('[data-language]'));
+    if (sourceFiles.length < 1) return;
+
+    let copyCodeB = document.getElementById('copyCodeButton');
+    if (!copyCodeB){
+        const copyCodeBHTML = `
+        <div id="copyCodeButtonSection" class="flex flex-col items-center gap-4 p-4">
+        <button id="copyCodeButton"  class="border-gray-500 text-gray-500 hover:border-yellow-500 hover:text-yellow-500 cursor-pointer rounded-full border px-2.5 py-1 text-lg disabled:cursor-not-allowed"><!--[--> Copy Code<!--]--></button>
+        </div>`;
+
+        const h1 = document.querySelector('h1');
+        h1.insertAdjacentHTML('afterend', copyCodeBHTML);
+        copyCodeB = document.getElementById('copyCodeButton');
+    }
+    const sourceFilesContent = sourceFiles.map(file => Array.from(file.children).map( line => line.textContent).join('\n')).join('\n//--NEXT FILE--\n');
+    async function writeClipboardText(text) {
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch (error) {
+            console.error(error.message);
+        }
+    }
+    copyCodeB.addEventListener("click", () => {
+        copyCodeB.innerText = 'Code copied to clipboard';
+        copyCodeB.disabled = true;
+        setTimeout(() => {
+            copyCodeB.innerText = 'Copy Code';
+            copyCodeB.disabled = false;
+        }, 2000);
+        writeClipboardText(sourceFilesContent)
+    });
+}
+
 // LEADERBOARD
 function updateDOMForZenMode(zenActive) {
     if (!zenActive || zenActive === 'false') {
@@ -181,6 +216,7 @@ const updateDebounce = debounce(()=>{
         sortProjectsCompleted();
     } else if (window.location.href.startsWith('https://www.boot.dev/lessons/')) {
         addCourseNameToDOM();
+        addCopyCodeButton();
     } else if (window.location.href.startsWith('https://www.boot.dev/leaderboard')) {
         toggleZenMode();
     }
