@@ -22,22 +22,21 @@ function sortSearchChallenges(){
     if (searchResults.length === 0) {
         console.log('No search challenges found');
     } else {
-        constresultsDiv = searchResults[0].parentElement;
-        searchResults = searchResults.sort((a,b)=>{
-            challengeADifficultyLevel = parseInt(a.querySelectorAll('img')[1].alt.split(' ')[1]);
-            challengeBDifficultyLevel = parseInt(b.querySelectorAll('img')[1].alt.split(' ')[1]);
+        const constresultsDiv = searchResults[0].parentElement;
+        const searchResultsSorted = searchResults.sort((a,b)=>{
+            const challengeADifficultyLevel = parseInt(a.querySelectorAll('img')[1].alt.split(' ')[1]);
+            const challengeBDifficultyLevel = parseInt(b.querySelectorAll('img')[1].alt.split(' ')[1]);
             return challengeBDifficultyLevel - challengeADifficultyLevel;
         });
-        
-        searchResults.forEach(el => resultsDiv.appendChild(el));
+        searchResultsSorted.forEach(el => resultsDiv.appendChild(el));
     }
 }
 
 // PROFILE
 // Achivements
 function sortAchievements() {
-    sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('achievements'));
-    achievementsSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
+    const sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('achievements'));
+    const achievementsSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
         const dateA = new Date(a.querySelectorAll('p')[2].textContent);
         const dateB = new Date(b.querySelectorAll('p')[2].textContent);
         return dateA - dateB;
@@ -47,9 +46,8 @@ function sortAchievements() {
 
 // Completed Courses
 function sortCompletedCourses() {
-    sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('courses completed'));
-    
-    coursesSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
+    const sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('courses completed'));
+    const coursesSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
         const dateA = new Date(a.querySelector('p').textContent);
         const dateB = new Date(b.querySelector('p').textContent);
         return dateA - dateB;
@@ -59,8 +57,8 @@ function sortCompletedCourses() {
 
 // Projects Completed
 function sortProjectsCompleted() {
-    sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('projects completed'));
-    projectsSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
+    const sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('projects completed'));
+    const projectsSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
         const dateA = new Date(a.querySelector('p').textContent);
         const dateB = new Date(b.querySelector('p').textContent);
         return dateA - dateB;
