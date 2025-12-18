@@ -22,7 +22,7 @@ function sortSearchChallenges(){
     if (searchResults.length === 0) {
         console.log('No search challenges found');
     } else {
-        const constresultsDiv = searchResults[0].parentElement;
+        const resultsDiv = searchResults[0].parentElement;
         const searchResultsSorted = searchResults.sort((a,b)=>{
             const challengeADifficultyLevel = parseInt(a.querySelectorAll('img')[1].alt.split(' ')[1]);
             const challengeBDifficultyLevel = parseInt(b.querySelectorAll('img')[1].alt.split(' ')[1]);
