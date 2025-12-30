@@ -97,7 +97,7 @@ function addCopyCodeButton(){
         h1.insertAdjacentHTML('afterend', copyCodeBHTML);
         copyCodeB = document.getElementById('copyCodeButton');
     }
-    const sourceFilesContent = sourceFiles.map(file => Array.from(file.children).map( line => line.textContent).join('\n')).join('\n//--NEXT FILE--\n');
+    
     async function writeClipboardText(text) {
         try {
             await navigator.clipboard.writeText(text);
@@ -108,6 +108,17 @@ function addCopyCodeButton(){
     copyCodeB.addEventListener("click", () => {
         copyCodeB.innerText = 'Code copied to clipboard';
         copyCodeB.disabled = true;
+
+        const fileNames = Array.from(document.querySelectorAll('ul[role="tablist"] li')).map(el => el.textContent.trim());
+        const contentList = [];
+        for (let i = 0; i < fileNames.length; i++) {
+            let fileName = fileNames[i];
+            let fileContent = Array.from(sourceFiles[i].children).map( line => line.textContent).join('\n');
+            // debugger;
+            contentList.push({fileName, fileContent});
+        }
+        const sourceFilesContent = contentList.map(file => `// File: ${file.fileName}\n${file.fileContent}`).join('\n\n');
+
         setTimeout(() => {
             copyCodeB.innerText = 'Copy Code';
             copyCodeB.disabled = false;
