@@ -33,7 +33,7 @@ git clone https://github.com/kleyv/sortingBoot.git
 
 
 ## To be improved
-- [ ] store zenMode status on localStorage to preserve as we travel the site
 - [ ] /lessons/* has as chest timer that updates every second, consider whether it's worth it targeting it for MutationObservesr purposes
 - [ ] think about handling errors as the website changes often
+- [ ] consider handling different languages comments styles
 - [ ] remove duplicated code and find how to import modules with content_scripts
