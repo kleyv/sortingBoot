@@ -18,7 +18,8 @@ function addDifficultyLevelToChallenges() {
 
 // SEARCH CHALLENGES
 function sortSearchChallenges(){
-    const searchResults = Array.from(document.querySelector('h1').nextElementSibling.nextElementSibling.querySelectorAll('a'));
+    const searchResults = Array.from(document.querySelector('h1').parentElement.nextElementSibling.nextElementSibling.querySelectorAll('a'));
+
     if (searchResults.length === 0) {
         console.log('No search challenges found');
     } else {
