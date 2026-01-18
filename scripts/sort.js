@@ -68,6 +68,18 @@ function sortProjectsCompleted() {
 
 
 // LESSONS
+function findOrAddCopySection(){
+    const h1 = document.querySelector('h1');
+    let lessonsHeaderSection = document.getElementById('lessonsHeaderSection');
+    if (!lessonsHeaderSection){
+        lessonsHeaderSection = document.createElement('div');
+        lessonsHeaderSection.id = 'lessonsHeaderSection';
+        lessonsHeaderSection.className = 'flex flex items-center gap-1 pb-4';
+        h1.insertAdjacentElement('beforebegin', lessonsHeaderSection);
+    }
+
+    return lessonsHeaderSection;
+}
 function addCourseNameToDOM() {
     const courseName = document.title.split('|')[0].split(':')[0].trim();
     let h2 = document.querySelector('h2#course-title');
@@ -103,13 +115,12 @@ function addCopyLessonLinkButton(){
         <button id="copyLessonLinkButton"  class="border-gray-500 text-gray-500 hover:border-yellow-500 hover:text-yellow-500 cursor-pointer rounded-full border px-2.5 py-1 text-lg disabled:cursor-not-allowed"><!--[--> Copy Lesson Link<!--]--></button>
         </div>`;
 
-        const h1 = document.querySelector('h1');
-        h1.insertAdjacentHTML('afterend', copyLinkBHTML);
+        const lessonsHeaderSection = findOrAddCopySection();
+        lessonsHeaderSection.insertAdjacentHTML('beforeend', copyLinkBHTML);
         copyLinkB = document.getElementById('copyLessonLinkButton');
         
         // course title: Learn Memory Management in C
         const courseTitle = document.querySelector('h2#course-title');
-
         // these span are slow to appear so we need to wait for them
         const lessonTextPromise = waitForSpanWithText(/L\d+:/g);
         const chapterTextPromise = waitForSpanWithText(/CH\d+:/g);
@@ -155,8 +166,8 @@ function addCopyCodeButton(){
         <button id="copyCodeButton"  class="border-gray-500 text-gray-500 hover:border-yellow-500 hover:text-yellow-500 cursor-pointer rounded-full border px-2.5 py-1 text-lg disabled:cursor-not-allowed"><!--[--> Copy Code<!--]--></button>
         </div>`;
 
-        const h1 = document.querySelector('h1');
-        h1.insertAdjacentHTML('afterend', copyCodeBHTML);
+        const lessonsHeaderSection = findOrAddCopySection();
+        lessonsHeaderSection.insertAdjacentHTML('beforeend', copyCodeBHTML);
         copyCodeB = document.getElementById('copyCodeButton');
     }
     
