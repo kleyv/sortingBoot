@@ -80,6 +80,68 @@ function addCourseNameToDOM() {
     }
 }
 
+async function waitForSpanWithText(regex, timeout = 5000) {
+    const startTime = Date.now();
+    return new Promise((resolve, reject) => {
+        const interval = setInterval(() => {
+            const span = [...document.querySelectorAll('span')].find(span => span.textContent.match(regex));
+            if (span) {
+                clearInterval(interval);
+                resolve(span);
+            } else if (Date.now() - startTime > timeout) {
+                clearInterval(interval);
+                reject(new Error('Timeout waiting for span with text'));
+            }
+        }, 100);
+    });
+}
+function addCopyLessonLinkButton(){
+    let copyLinkB = document.getElementById('copyLessonLinkButton');
+    if (!copyLinkB){
+        const copyLinkBHTML = `
+        <div id="copyLessonLinkButtonSection" class="flex flex-col items-center gap-4 p-4">
+        <button id="copyLessonLinkButton"  class="border-gray-500 text-gray-500 hover:border-yellow-500 hover:text-yellow-500 cursor-pointer rounded-full border px-2.5 py-1 text-lg disabled:cursor-not-allowed"><!--[--> Copy Lesson Link<!--]--></button>
+        </div>`;
+
+        const h1 = document.querySelector('h1');
+        h1.insertAdjacentHTML('afterend', copyLinkBHTML);
+        copyLinkB = document.getElementById('copyLessonLinkButton');
+        
+        // course title: Learn Memory Management in C
+        const courseTitle = document.querySelector('h2#course-title');
+
+        // these span are slow to appear so we need to wait for them
+        const lessonTextPromise = waitForSpanWithText(/L\d+:/g);
+        const chapterTextPromise = waitForSpanWithText(/CH\d+:/g);
+
+        async function writeClipboardText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (error) {
+                console.error(error.message);
+            }
+        }
+        copyLinkB.addEventListener("click", async () => {
+            copyLinkB.innerText = 'Lesson link copied to clipboard';
+            copyLinkB.disabled = true;
+
+            // find lesson text: L1: Welcome to Memory Management
+            const lessonText = await lessonTextPromise;
+            // find chapter text: CH1: C Basics
+            const chapterText = await chapterTextPromise;
+            // get url: https://www.boot.dev/lessons/44a4421c-cc49-4472-bbad-a14f81f860b4
+            const url = window.location.href;
+            // final text: [Learn Memory Management in C > CH1: C Basics > L1: Welcome to Memory Management](https://www.boot.dev/lessons/44a4421c-cc49-4472-bbad-a14f81f860b4)
+            const finalText = `[${courseTitle.textContent.trim()} > ${chapterText.textContent.trim()} > ${lessonText.textContent.trim()}](${url})`;
+
+            setTimeout(() => {
+                copyLinkB.innerText = 'Copy Lesson Link';
+                copyLinkB.disabled = false;
+            }, 2000);
+            writeClipboardText(finalText)
+        });
+    }
+}
 
 function addCopyCodeButton(){
 
@@ -225,6 +287,7 @@ const updateDebounce = debounce(()=>{
         sortProjectsCompleted();
     } else if (window.location.href.startsWith('https://www.boot.dev/lessons/')) {
         addCourseNameToDOM();
+        addCopyLessonLinkButton();
         addCopyCodeButton();
     } else if (window.location.href.startsWith('https://www.boot.dev/leaderboard')) {
         toggleZenMode();
