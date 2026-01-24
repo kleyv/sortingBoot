@@ -38,8 +38,8 @@ function sortSearchChallenges(){
 function sortAchievements() {
     const sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('achievements'));
     const achievementsSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
-        const dateA = new Date(a.querySelectorAll('p')[2].textContent);
-        const dateB = new Date(b.querySelectorAll('p')[2].textContent);
+        const dateA = new Date(a.querySelector('time').textContent);
+        const dateB = new Date(b.querySelector('time').textContent);
         return dateA - dateB;
     });
     achievementsSorted.forEach(achievement => sectionHeading.nextElementSibling.appendChild(achievement));
@@ -49,8 +49,8 @@ function sortAchievements() {
 function sortCompletedCourses() {
     const sectionHeading = Array.from(document.querySelectorAll('h2')).find(el => el.textContent.toLowerCase().includes('courses completed'));
     const coursesSorted = Array.from(sectionHeading.nextElementSibling.children).sort((a,b) => {
-        const dateA = new Date(a.querySelector('p').textContent);
-        const dateB = new Date(b.querySelector('p').textContent);
+        const dateA = new Date(a.querySelector('time').textContent);
+        const dateB = new Date(b.querySelector('time').textContent);
         return dateA - dateB;
     });
     coursesSorted.forEach(course => sectionHeading.nextElementSibling.appendChild(course));
